@@ -1,0 +1,1166 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     38832,       1156]
+NotebookOptionsPosition[     37637,       1130]
+NotebookOutlinePosition[     38041,       1146]
+CellTagsIndexPosition[     37998,       1143]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "==="}], "="}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Programa", " ", "1"}], ":", 
+    RowBox[{
+     RowBox[{"Ecuaciones", " ", "de", " ", "Euler"}], "-", 
+     RowBox[{"Lagrange", " ", "Adimensionalizadas"}]}]}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{"Sistema", ":", 
+    RowBox[{
+    "Maquina", " ", "de", " ", "Atwood", " ", "oscilante", " ", "con", " ", 
+     "resorte", " ", "y", " ", "amortiguamiento"}]}], "*)"}], 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "==="}], "="}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "1.", " ", "Coordenadas", " ", "generalizadas", " ", "y", " ", 
+     "posiciones", " ", "cartesianas"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"q", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"r", "[", "t", "]"}], ",", 
+       RowBox[{"theta", "[", "t", "]"}]}], "}"}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Origen", " ", "en", " ", "la", " ", 
+      RowBox[{"polea", ":", 
+       RowBox[{"eje", " ", "x", " ", "horizontal"}]}]}], ",", 
+     RowBox[{
+     "eje", " ", "y", " ", "vertical", " ", "hacia", " ", "arriba"}]}], 
+    "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"xM", "[", "t_", "]"}], ":=", 
+     RowBox[{"-", 
+      RowBox[{"(", 
+       RowBox[{"Lc", "-", 
+        RowBox[{"r", "[", "t", "]"}]}], ")"}]}]}], ";"}], "          ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Bloque", " ", "M", " ", "sobre", " ", "la", " ", "mesa"}], ",", 
+     RowBox[{"cuerda", " ", "de", " ", "largo", " ", "Lc"}]}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"yM", "[", "t_", "]"}], ":=", "0"}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"xm", "[", "t_", "]"}], ":=", 
+     RowBox[{
+      RowBox[{"r", "[", "t", "]"}], " ", 
+      RowBox[{"Sin", "[", 
+       RowBox[{"theta", "[", "t", "]"}], "]"}]}]}], ";"}], "    ", 
+   RowBox[{"(*", 
+    RowBox[{"Masa", " ", "pendular", " ", "m"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"ym", "[", "t_", "]"}], ":=", 
+     RowBox[{
+      RowBox[{"-", 
+       RowBox[{"r", "[", "t", "]"}]}], " ", 
+      RowBox[{"Cos", "[", 
+       RowBox[{"theta", "[", "t", "]"}], "]"}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"2.", " ", "Energias", " ", "cinetica", " ", 
+      RowBox[{"(", "T", ")"}]}], ",", 
+     RowBox[{"potencial", " ", 
+      RowBox[{"(", "V", ")"}], " ", "y", " ", "Lagrangiano", " ", 
+      RowBox[{"(", "L", ")"}]}]}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"TM", "=", 
+     RowBox[{
+      RowBox[{"1", "/", "2"}], " ", "M", " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"D", "[", 
+          RowBox[{
+           RowBox[{"xM", "[", "t", "]"}], ",", "t"}], "]"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"D", "[", 
+          RowBox[{
+           RowBox[{"yM", "[", "t", "]"}], ",", "t"}], "]"}], "^", "2"}]}], 
+       ")"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Tm", "=", 
+     RowBox[{
+      RowBox[{"1", "/", "2"}], " ", "m", " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"D", "[", 
+          RowBox[{
+           RowBox[{"xm", "[", "t", "]"}], ",", "t"}], "]"}], "^", "2"}], "+", 
+        RowBox[{
+         RowBox[{"D", "[", 
+          RowBox[{
+           RowBox[{"ym", "[", "t", "]"}], ",", "t"}], "]"}], "^", "2"}]}], 
+       ")"}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"T", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"TM", "+", "Tm"}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"V", "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"1", "/", "2"}], " ", "k", " ", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"r", "[", "t", "]"}], "-", "r0d"}], ")"}], "^", "2"}]}], "+", 
+      RowBox[{"m", " ", "g", " ", 
+       RowBox[{"ym", "[", "t", "]"}]}]}]}], ";"}], " ", 
+   RowBox[{"(*", 
+    RowBox[{"r0d", ":", 
+     RowBox[{"longitud", " ", "natural", " ", "dimensional"}]}], "*)"}], "\n",
+    "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"L", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{"T", "-", "V"}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", "\"\<Lagrangiano dimensional:\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<L = \>\"", ",", 
+      RowBox[{"TraditionalForm", "[", "L", "]"}]}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "3.", " ", "Funcion", " ", "de", " ", "disipacion", " ", "de", " ", 
+     "Rayleigh", " ", 
+     RowBox[{"(", 
+      RowBox[{"amortiguamiento", " ", "viscoso"}], ")"}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"cr", ":", 
+     RowBox[{
+     "coeficiente", " ", "de", " ", "amortiguamiento", " ", "radial"}]}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"cth", ":", 
+     RowBox[{
+     "coeficiente", " ", "de", " ", "amortiguamiento", " ", "angular"}]}], 
+    "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"FR", "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"1", "/", "2"}], " ", "cr", " ", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"r", "'"}], "[", "t", "]"}], "^", "2"}]}], "+", 
+      RowBox[{
+       RowBox[{"1", "/", "2"}], " ", "cth", " ", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"r", "[", "t", "]"}], " ", 
+          RowBox[{
+           RowBox[{"theta", "'"}], "[", "t", "]"}]}], ")"}], "^", "2"}]}]}]}],
+     ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"4.", " ", "Ecuaciones", " ", "de", " ", "Euler"}], "-", 
+     RowBox[{"Lagrange", " ", "con", " ", "disipacion"}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{
+       RowBox[{"d", "/", "dt"}], " ", 
+       RowBox[{"(", 
+        RowBox[{"dL", "/", 
+         RowBox[{"dq", "'"}]}], ")"}]}], "-", 
+      RowBox[{"dL", "/", "dq"}], "+", 
+      RowBox[{"dFR", "/", 
+       RowBox[{"dq", "'"}]}]}], "=", "0"}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"elR", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{
+          RowBox[{"D", "[", 
+           RowBox[{"L", ",", 
+            RowBox[{
+             RowBox[{"r", "'"}], "[", "t", "]"}]}], "]"}], ",", "t"}], "]"}], 
+        "-", 
+        RowBox[{"D", "[", 
+         RowBox[{"L", ",", 
+          RowBox[{"r", "[", "t", "]"}]}], "]"}], "+", 
+        RowBox[{"D", "[", 
+         RowBox[{"FR", ",", 
+          RowBox[{
+           RowBox[{"r", "'"}], "[", "t", "]"}]}], "]"}]}], "==", "0"}], 
+      "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"elTh", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"D", "[", 
+         RowBox[{
+          RowBox[{"D", "[", 
+           RowBox[{"L", ",", 
+            RowBox[{
+             RowBox[{"theta", "'"}], "[", "t", "]"}]}], "]"}], ",", "t"}], 
+         "]"}], "-", 
+        RowBox[{"D", "[", 
+         RowBox[{"L", ",", 
+          RowBox[{"theta", "[", "t", "]"}]}], "]"}], "+", 
+        RowBox[{"D", "[", 
+         RowBox[{"FR", ",", 
+          RowBox[{
+           RowBox[{"theta", "'"}], "[", "t", "]"}]}], "]"}]}], "==", "0"}], 
+      "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"solDim", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Solve", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"elR", ",", "elTh"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"r", "''"}], "[", "t", "]"}], ",", 
+           RowBox[{
+            RowBox[{"theta", "''"}], "[", "t", "]"}]}], "}"}]}], "]"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<\\nEcuaciones de movimiento dimensionales:\>\"", "]"}],
+     ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<r''(t)     = \>\"", ",", 
+      RowBox[{"TraditionalForm", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"r", "''"}], "[", "t", "]"}], "/.", " ", "solDim"}], "]"}]}],
+      "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<theta''(t) = \>\"", ",", 
+      RowBox[{"TraditionalForm", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"theta", "''"}], "[", "t", "]"}], "/.", " ", "solDim"}], 
+       "]"}]}], "]"}], ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"5.", " ", "Adimensionar"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Escala", " ", "de", " ", 
+     RowBox[{"longitud", ":", "l0"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Escala", " ", "de", " ", 
+      RowBox[{"tiempo", ":", "tc"}]}], "=", 
+     RowBox[{
+      RowBox[{"Sqrt", "[", 
+       RowBox[{"l0", "/", "g"}], "]"}], "=", 
+      RowBox[{
+       RowBox[{">", "tau"}], "=", 
+       RowBox[{"t", "/", "tc"}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Variables", " ", 
+       RowBox[{"adimensionales", ":", 
+        RowBox[{"R", "[", "tau", "]"}]}]}], "=", 
+      RowBox[{
+       RowBox[{"r", "[", "t", "]"}], "/", "l0"}]}], ",", 
+     RowBox[{
+      RowBox[{"Th", "[", "tau", "]"}], "=", 
+      RowBox[{"theta", "[", "t", "]"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Parametros", " ", 
+     RowBox[{"adimensionales", ":"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"mu", "=", 
+     RowBox[{"M", "/", "m"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"kappa", "=", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"k", "*", "l0"}], ")"}], "/", 
+      RowBox[{"(", 
+       RowBox[{"m", "*", "g"}], ")"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"r0", "=", 
+     RowBox[{"r0d", "/", "l0"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"gammaR", "=", 
+     RowBox[{"cr", "/", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"M", "+", "m"}], ")"}], "*", 
+        RowBox[{"Sqrt", "[", 
+         RowBox[{"g", "/", "l0"}], "]"}]}], ")"}]}]}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{"gammaT", "=", 
+     RowBox[{"cth", "/", 
+      RowBox[{"(", 
+       RowBox[{"m", "*", 
+        RowBox[{"Sqrt", "[", 
+         RowBox[{"g", "/", "l0"}], "]"}]}], ")"}]}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"--", 
+     RowBox[{"--", 
+      RowBox[{"--", 
+       RowBox[{"--", 
+        RowBox[{"--", 
+         RowBox[{"--", 
+          RowBox[{"--", 
+           RowBox[{"--", 
+            RowBox[{"--", 
+             RowBox[{"--", 
+              RowBox[{"--", 
+               RowBox[{"--", 
+                RowBox[{"--", 
+                 RowBox[{"--", 
+                  RowBox[{"--", 
+                   RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{"--", 
+                    RowBox[{
+                    "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"reglasAdim", "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"r", "[", "t", "]"}], "->", 
+        RowBox[{"l0", " ", 
+         RowBox[{"R", "[", "tau", "]"}]}]}], ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"r", "'"}], "[", "t", "]"}], "->", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", 
+          RowBox[{"g", " ", "l0"}], "]"}], " ", 
+         RowBox[{
+          RowBox[{"R", "'"}], "[", "tau", "]"}]}]}], ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"r", "''"}], "[", "t", "]"}], "->", 
+        RowBox[{"g", " ", 
+         RowBox[{
+          RowBox[{"R", "''"}], "[", "tau", "]"}]}]}], ",", 
+       RowBox[{
+        RowBox[{"theta", "[", "t", "]"}], "->", 
+        RowBox[{"Th", "[", "tau", "]"}]}], ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"theta", "'"}], "[", "t", "]"}], "->", 
+        RowBox[{
+         RowBox[{"Sqrt", "[", 
+          RowBox[{"g", "/", "l0"}], "]"}], " ", 
+         RowBox[{
+          RowBox[{"Th", "'"}], "[", "tau", "]"}]}]}], ",", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"theta", "''"}], "[", "t", "]"}], "->", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"g", "/", "l0"}], ")"}], " ", 
+         RowBox[{
+          RowBox[{"Th", "''"}], "[", "tau", "]"}]}]}], ",", 
+       RowBox[{"M", "->", 
+        RowBox[{"mu", " ", "m"}]}], ",", 
+       RowBox[{"k", "->", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"kappa", " ", "m", " ", "g"}], ")"}], "/", "l0"}]}], ",", 
+       RowBox[{"r0d", "->", 
+        RowBox[{"r0", " ", "l0"}]}], ",", 
+       RowBox[{"cr", "->", 
+        RowBox[{"gammaR", " ", 
+         RowBox[{"(", 
+          RowBox[{"mu", "+", "1"}], ")"}], " ", "m", " ", 
+         RowBox[{"Sqrt", "[", 
+          RowBox[{"g", "/", "l0"}], "]"}]}]}], ",", 
+       RowBox[{"cth", "->", 
+        RowBox[{"gammaT", " ", "m", " ", 
+         RowBox[{"Sqrt", "[", 
+          RowBox[{"g", "/", "l0"}], "]"}]}]}]}], "}"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"ecRAdim", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"r", "''"}], "[", "t", "]"}], "==", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"r", "''"}], "[", "t", "]"}], "/.", " ", "solDim"}], 
+           ")"}]}], ")"}], "/.", " ", "reglasAdim"}], ",", 
+       RowBox[{"Assumptions", "->", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"m", ">", "0"}], ",", 
+          RowBox[{"g", ">", "0"}], ",", 
+          RowBox[{"l0", ">", "0"}], ",", 
+          RowBox[{
+           RowBox[{"R", "[", "tau", "]"}], ">", "0"}]}], "}"}]}]}], "]"}]}], 
+    ";"}], "\n", 
+   RowBox[{
+    RowBox[{"ecThAdim", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"theta", "''"}], "[", "t", "]"}], "==", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"theta", "''"}], "[", "t", "]"}], "/.", " ", "solDim"}], 
+           ")"}]}], ")"}], "/.", " ", "reglasAdim"}], ",", 
+       RowBox[{"Assumptions", "->", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"m", ">", "0"}], ",", 
+          RowBox[{"g", ">", "0"}], ",", 
+          RowBox[{"l0", ">", "0"}], ",", 
+          RowBox[{
+           RowBox[{"R", "[", "tau", "]"}], ">", "0"}]}], "}"}]}]}], "]"}]}], 
+    ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"solAdim", "=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Solve", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"ecRAdim", ",", "ecThAdim"}], "}"}], ",", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"R", "''"}], "[", "tau", "]"}], ",", 
+           RowBox[{
+            RowBox[{"Th", "''"}], "[", "tau", "]"}]}], "}"}]}], "]"}], "[", 
+       RowBox[{"[", "1", "]"}], "]"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   "\n", 
+   RowBox[{
+    RowBox[{
+    "Print", "[", "\"\<\\nEcuaciones de Euler-Lagrange \
+ADIMENSIONALIZADAS:\>\"", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<R''(tau)  = \>\"", ",", 
+      RowBox[{"TraditionalForm", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"R", "''"}], "[", "tau", "]"}], "/.", " ", "solAdim"}], 
+       "]"}]}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"\"\<Th''(tau) = \>\"", ",", 
+      RowBox[{"TraditionalForm", "[", 
+       RowBox[{
+        RowBox[{
+         RowBox[{"Th", "''"}], "[", "tau", "]"}], "/.", " ", "solAdim"}], 
+       "]"}]}], "]"}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.005066901996023*^9, 4.005066901996023*^9}, 
+   4.0050669624164505`*^9},ExpressionUUID->"acc32a61-eca2-c24a-b4da-\
+c2239d07c07a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"Lagrangiano dimensional:\"\>"], "Print",
+ CellChangeTimes->{4.0050669305869637`*^9},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[1]:=",ExpressionUUID->"97ce87d0-5ad5-3b44-a8fc-c3acd17c4e47"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"L = \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    FormBox[
+     RowBox[{
+      FractionBox["1", "2"], " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"2", " ", "g", " ", "m", " ", 
+         RowBox[{"r", "(", "t", ")"}], " ", 
+         RowBox[{"cos", "(", 
+          RowBox[{"theta", "(", "t", ")"}], ")"}]}], "-", 
+        RowBox[{"k", " ", 
+         SuperscriptBox[
+          RowBox[{"(", 
+           RowBox[{"r0d", "-", 
+            RowBox[{"r", "(", "t", ")"}]}], ")"}], "2"]}], "+", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"m", "+", "M"}], ")"}], " ", 
+         SuperscriptBox[
+          RowBox[{
+           SuperscriptBox["r", "\[Prime]",
+            MultilineFunction->None], "(", "t", ")"}], "2"]}], "+", 
+        RowBox[{"m", " ", 
+         SuperscriptBox[
+          RowBox[{"r", "(", "t", ")"}], "2"], " ", 
+         SuperscriptBox[
+          RowBox[{
+           SuperscriptBox["theta", "\[Prime]",
+            MultilineFunction->None], "(", "t", ")"}], "2"]}]}], ")"}]}],
+     TraditionalForm],
+    TraditionalForm,
+    Editable->True]}],
+  SequenceForm["L = ", 
+   TraditionalForm[
+   Rational[1, 
+      2] (-$CellContext`k ($CellContext`r0d - \
+$CellContext`r[$CellContext`t])^2 + 2 $CellContext`g $CellContext`m Cos[
+        $CellContext`theta[$CellContext`t]] $CellContext`r[$CellContext`t] + \
+($CellContext`m + $CellContext`M) 
+      Derivative[
+        1][$CellContext`r][$CellContext`t]^2 + $CellContext`m \
+$CellContext`r[$CellContext`t]^2 
+      Derivative[1][$CellContext`theta][$CellContext`t]^2)]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005066930686987*^9},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[1]:=",ExpressionUUID->"d3f520c3-c207-104a-ae63-7cfa687639e2"],
+
+Cell[BoxData["\<\"\\nEcuaciones de movimiento dimensionales:\"\>"], "Print",
+ CellChangeTimes->{4.0050669323346844`*^9},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[1]:=",ExpressionUUID->"fb3b75a4-8c9f-2848-858d-23ef27a8c6cb"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"r''(t)     = \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    FormBox[
+     FractionBox[
+      RowBox[{
+       RowBox[{"-", 
+        RowBox[{"cr", " ", 
+         RowBox[{
+          SuperscriptBox["r", "\[Prime]",
+           MultilineFunction->None], "(", "t", ")"}]}]}], "+", 
+       RowBox[{"g", " ", "m", " ", 
+        RowBox[{"cos", "(", 
+         RowBox[{"theta", "(", "t", ")"}], ")"}]}], "-", 
+       RowBox[{"k", " ", 
+        RowBox[{"r", "(", "t", ")"}]}], "+", 
+       RowBox[{"k", " ", "r0d"}], "+", 
+       RowBox[{"m", " ", 
+        RowBox[{"r", "(", "t", ")"}], " ", 
+        SuperscriptBox[
+         RowBox[{
+          SuperscriptBox["theta", "\[Prime]",
+           MultilineFunction->None], "(", "t", ")"}], "2"]}]}], 
+      RowBox[{"m", "+", "M"}]],
+     TraditionalForm],
+    TraditionalForm,
+    Editable->True]}],
+  SequenceForm["r''(t)     = ", 
+   TraditionalForm[($CellContext`m + $CellContext`M)^(-1) ($CellContext`k \
+$CellContext`r0d + $CellContext`g $CellContext`m Cos[
+        $CellContext`theta[$CellContext`t]] - $CellContext`k \
+$CellContext`r[$CellContext`t] - $CellContext`cr 
+     Derivative[
+      1][$CellContext`r][$CellContext`t] + $CellContext`m \
+$CellContext`r[$CellContext`t] 
+      Derivative[1][$CellContext`theta][$CellContext`t]^2)]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005066932386711*^9},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[1]:=",ExpressionUUID->"5cfac1e6-e210-2c43-82f7-91cfd3bd819f"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"theta''(t) = \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    FormBox[
+     RowBox[{"-", 
+      FractionBox[
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          SuperscriptBox["theta", "\[Prime]",
+           MultilineFunction->None], "(", "t", ")"}], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"cth", " ", 
+            RowBox[{"r", "(", "t", ")"}]}], "+", 
+           RowBox[{"2", " ", "m", " ", 
+            RowBox[{
+             SuperscriptBox["r", "\[Prime]",
+              MultilineFunction->None], "(", "t", ")"}]}]}], ")"}]}], "+", 
+        RowBox[{"g", " ", "m", " ", 
+         RowBox[{"sin", "(", 
+          RowBox[{"theta", "(", "t", ")"}], ")"}]}]}], 
+       RowBox[{"m", " ", 
+        RowBox[{"r", "(", "t", ")"}]}]]}],
+     TraditionalForm],
+    TraditionalForm,
+    Editable->True]}],
+  SequenceForm["theta''(t) = ", 
+   TraditionalForm[-$CellContext`m^(-1) $CellContext`r[$CellContext`t]^(-1) \
+($CellContext`g $CellContext`m Sin[
+        $CellContext`theta[$CellContext`t]] + ($CellContext`cth \
+$CellContext`r[$CellContext`t] + 
+       2 $CellContext`m Derivative[1][$CellContext`r][$CellContext`t]) 
+      Derivative[1][$CellContext`theta][$CellContext`t])]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005066932397093*^9},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[1]:=",ExpressionUUID->"305cbaaf-0bd8-1c4a-b809-96f0a7044c1c"],
+
+Cell[BoxData["\<\"\\nEcuaciones de Euler-Lagrange ADIMENSIONALIZADAS:\"\>"], \
+"Print",
+ CellChangeTimes->{4.0050669356224957`*^9},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[1]:=",ExpressionUUID->"7fe00628-ba48-684f-86b8-01f57c5880e0"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"R''(tau)  = \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    FormBox[
+     FractionBox[
+      RowBox[{
+       RowBox[{"-", 
+        RowBox[{"gammaR", " ", 
+         RowBox[{"(", 
+          RowBox[{"mu", "+", "1"}], ")"}], " ", 
+         RowBox[{
+          SuperscriptBox["R", "\[Prime]",
+           MultilineFunction->None], "(", "tau", ")"}]}]}], "+", 
+       RowBox[{
+        RowBox[{"R", "(", "tau", ")"}], " ", 
+        RowBox[{"(", 
+         RowBox[{
+          SuperscriptBox[
+           RowBox[{
+            SuperscriptBox["Th", "\[Prime]",
+             MultilineFunction->None], "(", "tau", ")"}], "2"], "-", 
+          "kappa"}], ")"}]}], "+", 
+       RowBox[{"kappa", " ", "r0"}], "+", 
+       RowBox[{"cos", "(", 
+        RowBox[{"Th", "(", "tau", ")"}], ")"}]}], 
+      RowBox[{"mu", "+", "1"}]],
+     TraditionalForm],
+    TraditionalForm,
+    Editable->True]}],
+  SequenceForm["R''(tau)  = ", 
+   TraditionalForm[(
+      1 + $CellContext`mu)^(-1) ($CellContext`kappa $CellContext`r0 + Cos[
+       $CellContext`Th[$CellContext`tau]] - $CellContext`gammaR (
+      1 + $CellContext`mu) 
+     Derivative[
+      1][$CellContext`R][$CellContext`tau] + $CellContext`R[$CellContext`tau] \
+(-$CellContext`kappa + Derivative[1][$CellContext`Th][$CellContext`tau]^2))]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005066935646929*^9},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[1]:=",ExpressionUUID->"f69a5edb-e54b-7e40-a002-e13cbf69a9e4"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Th''(tau) = \"\>", "\[InvisibleSpace]", 
+   TagBox[
+    FormBox[
+     RowBox[{"-", 
+      FractionBox[
+       RowBox[{
+        RowBox[{
+         RowBox[{
+          SuperscriptBox["Th", "\[Prime]",
+           MultilineFunction->None], "(", "tau", ")"}], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"gammaT", " ", 
+            RowBox[{"R", "(", "tau", ")"}]}], "+", 
+           RowBox[{"2", " ", 
+            RowBox[{
+             SuperscriptBox["R", "\[Prime]",
+              MultilineFunction->None], "(", "tau", ")"}]}]}], ")"}]}], "+", 
+        RowBox[{"sin", "(", 
+         RowBox[{"Th", "(", "tau", ")"}], ")"}]}], 
+       RowBox[{"R", "(", "tau", ")"}]]}],
+     TraditionalForm],
+    TraditionalForm,
+    Editable->True]}],
+  SequenceForm["Th''(tau) = ", 
+   TraditionalForm[-$CellContext`R[$CellContext`tau]^(-1) (Sin[
+       $CellContext`Th[$CellContext`tau]] + ($CellContext`gammaT \
+$CellContext`R[$CellContext`tau] + 
+       2 Derivative[1][$CellContext`R][$CellContext`tau]) 
+      Derivative[1][$CellContext`Th][$CellContext`tau])]],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.0050669356519356`*^9},
+ CellLabel->
+  "Durante la evaluaci\[OAcute]n de \
+In[1]:=",ExpressionUUID->"7eb8a4bc-0e02-1c42-8132-1f90ae5beb52"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1024.5, 513.75},
+WindowMargins->{{-6, Automatic}, {Automatic, -6}},
+FrontEndVersion->"15.0 para Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"cda0676a-9301-e745-9311-f1d195974687"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 28737, 865, 1806, "Input",ExpressionUUID->"acc32a61-eca2-c24a-b4da-c2239d07c07a"],
+Cell[CellGroupData[{
+Cell[29338, 891, 218, 4, 22, "Print",ExpressionUUID->"97ce87d0-5ad5-3b44-a8fc-c3acd17c4e47"],
+Cell[29559, 897, 1785, 50, 35, "Print",ExpressionUUID->"d3f520c3-c207-104a-ae63-7cfa687639e2"],
+Cell[31347, 949, 236, 4, 39, "Print",ExpressionUUID->"fb3b75a4-8c9f-2848-858d-23ef27a8c6cb"],
+Cell[31586, 955, 1512, 41, 38, "Print",ExpressionUUID->"5cfac1e6-e210-2c43-82f7-91cfd3bd819f"],
+Cell[33101, 998, 1441, 39, 38, "Print",ExpressionUUID->"305cbaaf-0bd8-1c4a-b809-96f0a7044c1c"],
+Cell[34545, 1039, 247, 5, 39, "Print",ExpressionUUID->"7fe00628-ba48-684f-86b8-01f57c5880e0"],
+Cell[34795, 1046, 1504, 42, 40, "Print",ExpressionUUID->"f69a5edb-e54b-7e40-a002-e13cbf69a9e4"],
+Cell[36302, 1090, 1307, 36, 38, "Print",ExpressionUUID->"7eb8a4bc-0e02-1c42-8132-1f90ae5beb52"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+
