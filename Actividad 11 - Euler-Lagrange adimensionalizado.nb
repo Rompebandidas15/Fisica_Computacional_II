@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     38832,       1156]
-NotebookOptionsPosition[     37637,       1130]
-NotebookOutlinePosition[     38041,       1146]
-CellTagsIndexPosition[     37998,       1143]
+NotebookDataLength[     39148,       1165]
+NotebookOptionsPosition[     37952,       1139]
+NotebookOutlinePosition[     38356,       1155]
+CellTagsIndexPosition[     38313,       1152]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -34,6 +34,13 @@ Cell[BoxData[
     RowBox[{
      RowBox[{"Ecuaciones", " ", "de", " ", "Euler"}], "-", 
      RowBox[{"Lagrange", " ", "Adimensionalizadas"}]}]}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Andres", " ", "Felipe", " ", "Rojas", " ", "Tafur"}], " ", 
+     "&"}], " ", "Justin", " ", "Gabriel", " ", "Lozano", " ", 
+    "Nu\[NTilde]ez"}], "*)"}], "\[IndentingNewLine]", 
   RowBox[{"(*", 
    RowBox[{"Sistema", ":", 
     RowBox[{
@@ -106,7 +113,7 @@ Cell[BoxData[
        RowBox[{"eje", " ", "x", " ", "horizontal"}]}]}], ",", 
      RowBox[{
      "eje", " ", "y", " ", "vertical", " ", "hacia", " ", "arriba"}]}], 
-    "*)"}], "\n", 
+    "*)"}], "\[IndentingNewLine]", 
    RowBox[{"(*", 
     RowBox[{"--", 
      RowBox[{"--", 
@@ -145,7 +152,7 @@ Cell[BoxData[
                     RowBox[{"--", 
                     RowBox[{
                     "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
-]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\n", 
    RowBox[{
     RowBox[{
      RowBox[{"xM", "[", "t_", "]"}], ":=", 
@@ -216,14 +223,14 @@ Cell[BoxData[
                     RowBox[{"--", 
                     RowBox[{
                     "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
-]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\n", 
    RowBox[{"(*", 
     RowBox[{
      RowBox[{"2.", " ", "Energias", " ", "cinetica", " ", 
       RowBox[{"(", "T", ")"}]}], ",", 
      RowBox[{"potencial", " ", 
       RowBox[{"(", "V", ")"}], " ", "y", " ", "Lagrangiano", " ", 
-      RowBox[{"(", "L", ")"}]}]}], "*)"}], "\n", 
+      RowBox[{"(", "L", ")"}]}]}], "*)"}], "\[IndentingNewLine]", 
    RowBox[{"(*", 
     RowBox[{"--", 
      RowBox[{"--", 
@@ -378,7 +385,7 @@ Cell[BoxData[
     RowBox[{"cth", ":", 
      RowBox[{
      "coeficiente", " ", "de", " ", "amortiguamiento", " ", "angular"}]}], 
-    "*)"}], "\n", 
+    "*)"}], "\[IndentingNewLine]", 
    RowBox[{"(*", 
     RowBox[{"--", 
      RowBox[{"--", 
@@ -417,7 +424,7 @@ Cell[BoxData[
                     RowBox[{"--", 
                     RowBox[{
                     "--", "-"}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}\
-]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+]}]}]}]}]}]}]}]}]}]}]}], "*)"}], "\n", 
    RowBox[{
     RowBox[{"FR", "=", 
      RowBox[{
@@ -657,7 +664,7 @@ Cell[BoxData[
        RowBox[{"l0", "/", "g"}], "]"}], "=", 
       RowBox[{
        RowBox[{">", "tau"}], "=", 
-       RowBox[{"t", "/", "tc"}]}]}]}], "*)"}], "\[IndentingNewLine]", 
+       RowBox[{"t", "/", "tc"}]}]}]}], "*)"}], "\n", 
    RowBox[{"(*", 
     RowBox[{
      RowBox[{
@@ -693,7 +700,8 @@ Cell[BoxData[
         RowBox[{"(", 
          RowBox[{"M", "+", "m"}], ")"}], "*", 
         RowBox[{"Sqrt", "[", 
-         RowBox[{"g", "/", "l0"}], "]"}]}], ")"}]}]}], "*)"}], "\n", 
+         RowBox[{"g", "/", "l0"}], "]"}]}], ")"}]}]}], "*)"}], 
+   "\[IndentingNewLine]", 
    RowBox[{"(*", 
     RowBox[{"gammaT", "=", 
      RowBox[{"cth", "/", 
@@ -884,7 +892,8 @@ ADIMENSIONALIZADAS:\>\"", "]"}], ";"}], "\n",
          RowBox[{"Th", "''"}], "[", "tau", "]"}], "/.", " ", "solAdim"}], 
        "]"}]}], "]"}], ";"}]}]}]], "Input",
  CellChangeTimes->{{4.005066901996023*^9, 4.005066901996023*^9}, 
-   4.0050669624164505`*^9},ExpressionUUID->"acc32a61-eca2-c24a-b4da-\
+   4.0050669624164505`*^9, {4.005067077744705*^9, 
+   4.005067116111511*^9}},ExpressionUUID->"acc32a61-eca2-c24a-b4da-\
 c2239d07c07a"],
 
 Cell[CellGroupData[{
@@ -1146,21 +1155,19 @@ CellTagsIndex->{}
 (*NotebookFileOutline
 Notebook[{
 Cell[CellGroupData[{
-Cell[576, 22, 28737, 865, 1806, "Input",ExpressionUUID->"acc32a61-eca2-c24a-b4da-c2239d07c07a"],
+Cell[576, 22, 29052, 874, 1825, "Input",ExpressionUUID->"acc32a61-eca2-c24a-b4da-c2239d07c07a"],
 Cell[CellGroupData[{
-Cell[29338, 891, 218, 4, 22, "Print",ExpressionUUID->"97ce87d0-5ad5-3b44-a8fc-c3acd17c4e47"],
-Cell[29559, 897, 1785, 50, 35, "Print",ExpressionUUID->"d3f520c3-c207-104a-ae63-7cfa687639e2"],
-Cell[31347, 949, 236, 4, 39, "Print",ExpressionUUID->"fb3b75a4-8c9f-2848-858d-23ef27a8c6cb"],
-Cell[31586, 955, 1512, 41, 38, "Print",ExpressionUUID->"5cfac1e6-e210-2c43-82f7-91cfd3bd819f"],
-Cell[33101, 998, 1441, 39, 38, "Print",ExpressionUUID->"305cbaaf-0bd8-1c4a-b809-96f0a7044c1c"],
-Cell[34545, 1039, 247, 5, 39, "Print",ExpressionUUID->"7fe00628-ba48-684f-86b8-01f57c5880e0"],
-Cell[34795, 1046, 1504, 42, 40, "Print",ExpressionUUID->"f69a5edb-e54b-7e40-a002-e13cbf69a9e4"],
-Cell[36302, 1090, 1307, 36, 38, "Print",ExpressionUUID->"7eb8a4bc-0e02-1c42-8132-1f90ae5beb52"]
+Cell[29653, 900, 218, 4, 22, "Print",ExpressionUUID->"97ce87d0-5ad5-3b44-a8fc-c3acd17c4e47"],
+Cell[29874, 906, 1785, 50, 35, "Print",ExpressionUUID->"d3f520c3-c207-104a-ae63-7cfa687639e2"],
+Cell[31662, 958, 236, 4, 39, "Print",ExpressionUUID->"fb3b75a4-8c9f-2848-858d-23ef27a8c6cb"],
+Cell[31901, 964, 1512, 41, 38, "Print",ExpressionUUID->"5cfac1e6-e210-2c43-82f7-91cfd3bd819f"],
+Cell[33416, 1007, 1441, 39, 38, "Print",ExpressionUUID->"305cbaaf-0bd8-1c4a-b809-96f0a7044c1c"],
+Cell[34860, 1048, 247, 5, 39, "Print",ExpressionUUID->"7fe00628-ba48-684f-86b8-01f57c5880e0"],
+Cell[35110, 1055, 1504, 42, 40, "Print",ExpressionUUID->"f69a5edb-e54b-7e40-a002-e13cbf69a9e4"],
+Cell[36617, 1099, 1307, 36, 38, "Print",ExpressionUUID->"7eb8a4bc-0e02-1c42-8132-1f90ae5beb52"]
 }, Open  ]]
 }, Open  ]]
 }
 ]
 *)
-
-(* End of internal cache information *)
 
